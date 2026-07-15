@@ -73,6 +73,10 @@ ci-deps-linux:
 	  libxcb-image0 \
 	  libxcb-shape0
 
+update-deps:
+	uv sync --upgrade-package yt-dlp
+	uv add --optional package pyinstaller
+
 release:
 	export new_version="$(shell uv version --short --bump patch)" ;\
 	git add pyproject.toml uv.lock ;\
